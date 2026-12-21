@@ -1,0 +1,49 @@
+{
+  "version": "1.0.0",
+  "note": "Versioned layout rules. Agents may tighten specific values for an institutional template but MUST NOT go below hard_min_* floors.",
+  "font_ladder_pt": {
+    "cover_title": 32,
+    "slide_title": 28,
+    "section_header": 24,
+    "body": 18,
+    "bullet": 16,
+    "table": 12,
+    "caption": 12,
+    "footer": 10
+  },
+  "hard_min_pt": {
+    "body": 14,
+    "caption": 10,
+    "footer": 8
+  },
+  "title_max_lines": 2,
+  "spacing": {
+    "title_space_after_pt": 6,
+    "bullet_space_after_pt": 6,
+    "line_spacing": 1.15
+  },
+  "contrast_min": 4.5,
+  "figure": {
+    "min_short_edge_pt": 144,
+    "aspect_tolerance": 0.03
+  },
+  "width_model": {
+    "cjk_em": 1.0,
+    "latin_em": 0.52,
+    "digit_em": 0.55,
+    "space_em": 0.26
+  },
+  "batch": {
+    "title_left_tolerance_pt": 2.0,
+    "title_top_tolerance_pt": 2.0,
+    "title_size_uniform": true,
+    "footer_uniform": true,
+    "page_number_uniform": true,
+    "margin_uniform": true
+  },
+  "export": {
+    "renderer": "libreoffice",
+    "png_dpi": 150,
+    "require_pdf_text_searchable": true
+  }
+}
