@@ -1,0 +1,6 @@
+{
+  "case_id": "EXAMPLE-NOT-A-TEST-CASE",
+  "task": "示例：比较两组的两个数值指标并出图（合成数据，仅演示接口）",
+  "data_files": ["data.csv"],
+  "group": "group"
+}
