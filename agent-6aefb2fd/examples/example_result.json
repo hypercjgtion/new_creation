@@ -1,0 +1,894 @@
+{
+ "case_id": "EXAMPLE-NOT-A-TEST-CASE",
+ "task": "multi-step-scientific-data-analysis",
+ "status": "success",
+ "summary": "Compared 2 numeric variables across groups of group; p-values not computed (requires scipy). Largest effects: value_a (None, p=None), value_b (None, p=None).",
+ "key_findings": [
+  {
+   "finding": "value_a differs by group (None, p=None)",
+   "kind": "group_difference",
+   "value": {
+    "variable": "value_a",
+    "test": null,
+    "p": null,
+    "effect_size": null
+   }
+  },
+  {
+   "finding": "value_b differs by group (None, p=None)",
+   "kind": "group_difference",
+   "value": {
+    "variable": "value_b",
+    "test": null,
+    "p": null,
+    "effect_size": null
+   }
+  }
+ ],
+ "data_quality": {
+  "data": {
+   "rows": 10,
+   "columns": 3,
+   "missing_by_column": {
+    "group": 0,
+    "value_a": 0,
+    "value_b": 0
+   },
+   "duplicates": 0,
+   "outliers": {},
+   "column_types": {
+    "group": "categorical",
+    "value_a": "numeric",
+    "value_b": "numeric"
+   }
+  }
+ },
+ "descriptive": {
+  "value_a": {
+   "n": 10,
+   "mean": 2.95,
+   "median": 2.9,
+   "std": 1.63,
+   "sem": 0.5156,
+   "ci95": [
+    1.939,
+    3.961
+   ],
+   "min": 1.2,
+   "max": 4.9,
+   "q1": 1.425,
+   "q3": 4.45,
+   "iqr": 3.025,
+   "skew": null,
+   "kurtosis": null,
+   "normality": {
+    "name": "shapiro_wilk_unavailable",
+    "skipped": true,
+    "note": "scipy missing; skew heuristic only",
+    "skew": 0.02388
+   }
+  },
+  "value_b": {
+   "n": 10,
+   "mean": 5.85,
+   "median": 5.8,
+   "std": 2.678,
+   "sem": 0.8467,
+   "ci95": [
+    4.19,
+    7.51
+   ],
+   "min": 3.1,
+   "max": 8.8,
+   "q1": 3.325,
+   "q3": 8.35,
+   "iqr": 5.025,
+   "skew": null,
+   "kurtosis": null,
+   "normality": {
+    "name": "shapiro_wilk_unavailable",
+    "skipped": true,
+    "note": "scipy missing; skew heuristic only",
+    "skew": 0.00883
+   }
+  }
+ },
+ "tests": [
+  {
+   "variable": "value_a",
+   "group_by": "group",
+   "groups": {
+    "A": 5,
+    "B": 5
+   },
+   "group_descriptive": [
+    {
+     "group": "A",
+     "n": 5,
+     "mean": 1.42,
+     "std": 0.1924,
+     "median": 1.4
+    },
+    {
+     "group": "B",
+     "n": 5,
+     "mean": 4.48,
+     "std": 0.3033,
+     "median": 4.5
+    }
+   ],
+   "pairwise": {
+    "n1": 5,
+    "n2": 5,
+    "test": "welch_t_numpy",
+    "statistic": -19.05,
+    "p": null,
+    "note": "scipy missing; p-value not computed"
+   }
+  },
+  {
+   "variable": "value_b",
+   "group_by": "group",
+   "groups": {
+    "A": 5,
+    "B": 5
+   },
+   "group_descriptive": [
+    {
+     "group": "A",
+     "n": 5,
+     "mean": 3.32,
+     "std": 0.1924,
+     "median": 3.3
+    },
+    {
+     "group": "B",
+     "n": 5,
+     "mean": 8.38,
+     "std": 0.3033,
+     "median": 8.4
+    }
+   ],
+   "pairwise": {
+    "n1": 5,
+    "n2": 5,
+    "test": "welch_t_numpy",
+    "statistic": -31.5,
+    "p": null,
+    "note": "scipy missing; p-value not computed"
+   }
+  }
+ ],
+ "regression": null,
+ "correlation_matrix": {
+  "variables": [
+   "value_a",
+   "value_b"
+  ],
+  "matrix": [
+   {
+    "variable": "value_a",
+    "value_a": 1.0,
+    "value_b": 0.9983
+   },
+   {
+    "variable": "value_b",
+    "value_a": 0.9983,
+    "value_b": 1.0
+   }
+  ]
+ },
+ "pca": null,
+ "figures": [
+  {
+   "id": "fig_correlation",
+   "file": "fig_correlation.pdf",
+   "chart_type": "correlation_heatmap",
+   "variables": [
+    "value_a",
+    "value_b"
+   ],
+   "n": 10
+  },
+  {
+   "id": "fig_box_value_a",
+   "file": "fig_box_value_a.pdf",
+   "chart_type": "boxplot",
+   "variable": "value_a",
+   "group_by": "group",
+   "groups": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "id": "fig_box_value_b",
+   "file": "fig_box_value_b.pdf",
+   "chart_type": "boxplot",
+   "variable": "value_b",
+   "group_by": "group",
+   "groups": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "id": "fig_hist_value_a",
+   "file": "fig_hist_value_a.pdf",
+   "chart_type": "histogram",
+   "variable": "value_a",
+   "n": 10
+  },
+  {
+   "id": "fig_hist_value_b",
+   "file": "fig_hist_value_b.pdf",
+   "chart_type": "histogram",
+   "variable": "value_b",
+   "n": 10
+  }
+ ],
+ "deliverables": {
+  "cleaned_tables": [
+   "cleaned_data.csv"
+  ],
+  "original_snapshots": [
+   "original_data.csv"
+  ],
+  "report": "report.md",
+  "figures": [
+   "fig_correlation.pdf",
+   "fig_box_value_a.pdf",
+   "fig_box_value_b.pdf",
+   "fig_hist_value_a.pdf",
+   "fig_hist_value_b.pdf"
+  ]
+ },
+ "quality_evidence": {
+  "cleaning_steps": {
+   "data": [
+    {
+     "step": "load",
+     "action": "no_cleaning_required",
+     "detail": "no missing/duplicate/outlier detected"
+    }
+   ]
+  },
+  "rules": "missing flagged (no imputation); duplicates reported (not dropped); IQR 1.5x outliers flagged (not capped/dropped)",
+  "script_version": "1.0.0",
+  "runtime": {
+   "python": "3.12.14",
+   "numpy": "2.5.3",
+   "pandas": null,
+   "scipy": null,
+   "matplotlib": "3.11.2",
+   "script_version": "1.0.0",
+   "seed": null
+  }
+ },
+ "exceptions": [],
+ "uncertainty": [
+  "Heuristic column-role detection was used when the case did not name label/target columns; verify against the data dictionary."
+ ],
+ "limitations": [
+  "Statistical p-values require scipy; numpy-only runs omit some p-values (noted per test).",
+  "Group comparisons assume independent observations; paired designs are not auto-detected.",
+  "Outliers are flagged but never removed/capped unless the case explicitly instructs otherwise."
+ ],
+ "sources": [
+  "C:\\Users\\jiefenglu\\OneDrive\\文档\\bohr\\yiuuu的工作空间\\solution\\examples\\example_case_dir\\data.csv"
+ ],
+ "changes": [
+  {
+   "step": "clean",
+   "table": "data",
+   "steps": 1,
+   "detail": "load"
+  }
+ ],
+ "claims": [
+  {
+   "claim": "value_a: n=10, mean=2.95, median=2.9, SD=1.63, 95% CI=[1.939, 3.961]",
+   "kind": "descriptive",
+   "value": {
+    "n": 10,
+    "mean": 2.95,
+    "median": 2.9,
+    "std": 1.63,
+    "ci95": [
+     1.939,
+     3.961
+    ]
+   },
+   "evidence": {
+    "locator": "C:\\Users\\jiefenglu\\OneDrive\\文档\\bohr\\yiuuu的工作空间\\solution\\examples\\example_case_dir\\data.csv::value_a",
+    "source": "C:\\Users\\jiefenglu\\OneDrive\\文档\\bohr\\yiuuu的工作空间\\solution\\examples\\example_case_dir\\data.csv",
+    "column": "value_a"
+   }
+  },
+  {
+   "claim": "value_b: n=10, mean=5.85, median=5.8, SD=2.678, 95% CI=[4.19, 7.51]",
+   "kind": "descriptive",
+   "value": {
+    "n": 10,
+    "mean": 5.85,
+    "median": 5.8,
+    "std": 2.678,
+    "ci95": [
+     4.19,
+     7.51
+    ]
+   },
+   "evidence": {
+    "locator": "C:\\Users\\jiefenglu\\OneDrive\\文档\\bohr\\yiuuu的工作空间\\solution\\examples\\example_case_dir\\data.csv::value_b",
+    "source": "C:\\Users\\jiefenglu\\OneDrive\\文档\\bohr\\yiuuu的工作空间\\solution\\examples\\example_case_dir\\data.csv",
+    "column": "value_b"
+   }
+  },
+  {
+   "claim": "test of value_a by group: p=None",
+   "kind": "statistical_test",
+   "value": {
+    "test": null,
+    "statistic": null,
+    "p": null,
+    "effect_size": null
+   },
+   "evidence": {
+    "locator": "C:\\Users\\jiefenglu\\OneDrive\\文档\\bohr\\yiuuu的工作空间\\solution\\examples\\example_case_dir\\data.csv::value_a",
+    "source": "C:\\Users\\jiefenglu\\OneDrive\\文档\\bohr\\yiuuu的工作空间\\solution\\examples\\example_case_dir\\data.csv",
+    "column": "value_a"
+   }
+  },
+  {
+   "claim": "test of value_b by group: p=None",
+   "kind": "statistical_test",
+   "value": {
+    "test": null,
+    "statistic": null,
+    "p": null,
+    "effect_size": null
+   },
+   "evidence": {
+    "locator": "C:\\Users\\jiefenglu\\OneDrive\\文档\\bohr\\yiuuu的工作空间\\solution\\examples\\example_case_dir\\data.csv::value_b",
+    "source": "C:\\Users\\jiefenglu\\OneDrive\\文档\\bohr\\yiuuu的工作空间\\solution\\examples\\example_case_dir\\data.csv",
+    "column": "value_b"
+   }
+  }
+ ],
+ "field_dictionary": {
+  "group": {
+   "inferred_type": "categorical",
+   "declared": null,
+   "role": "label"
+  },
+  "value_a": {
+   "inferred_type": "numeric",
+   "declared": null,
+   "role": "feature"
+  },
+  "value_b": {
+   "inferred_type": "numeric",
+   "declared": null,
+   "role": "feature"
+  }
+ },
+ "file_sha256": {
+  "cleaned_data.csv": "dcdc245513c5105756f3446a3ecda1409c5e1938565e885edbc449c480c600f0",
+  "original_data.csv": "dcdc245513c5105756f3446a3ecda1409c5e1938565e885edbc449c480c600f0",
+  "figures/fig_correlation.pdf": "c1613b10280288d837d9f84c2b191cb8d0a8a106028e21ae42ce66bb5d138ee4",
+  "figures/fig_box_value_a.pdf": "5bd8c83a3d5bcafc4a0130c5846f1cf8b01ad30d4330b7f7b984b5f29340b5c5",
+  "figures/fig_box_value_b.pdf": "c4e73f7ebc5e64c921752e17f62a298f84efdf5cf9cb7e4b46fa37659eb68ad4",
+  "figures/fig_hist_value_a.pdf": "0ef93b074501bc236c47ef5a03478bbd58d95b05572f442fdb4c745a97069c40",
+  "figures/fig_hist_value_b.pdf": "461121e603b49102089ac1bdd5ca78d72feec8d0d3766e5e0536dcba5ae08276"
+ },
+ "verification": [
+  {
+   "check": "case_id copied verbatim from case.json",
+   "status": "pass",
+   "detail": "case_id=EXAMPLE-NOT-A-TEST-CASE"
+  },
+  {
+   "check": "at least one input source read",
+   "status": "pass",
+   "detail": "1 source(s)"
+  },
+  {
+   "check": "at least one table loaded",
+   "status": "pass",
+   "detail": "1 table(s)"
+  },
+  {
+   "check": "column types inferred for every column",
+   "status": "pass",
+   "detail": "3 columns typed"
+  },
+  {
+   "check": "missing values flagged (no imputation)",
+   "status": "pass",
+   "detail": "0 missing cell(s) flagged"
+  },
+  {
+   "check": "duplicate rows reported (not dropped)",
+   "status": "pass",
+   "detail": "0 duplicate row(s) reported"
+  },
+  {
+   "check": "outliers flagged (IQR 1.5x, not capped/dropped)",
+   "status": "pass",
+   "detail": "0 outlier(s) flagged"
+  },
+  {
+   "check": "descriptive statistics computed",
+   "status": "pass",
+   "detail": "2 numeric column(s)"
+  },
+  {
+   "check": "statistical tests run or no group/target to test",
+   "status": "pass",
+   "detail": "2 test(s)"
+  },
+  {
+   "check": "regression computed when a numeric target exists",
+   "status": "pass",
+   "detail": "no numeric target"
+  },
+  {
+   "check": "figures generated",
+   "status": "pass",
+   "detail": "5 figure(s), 0 error(s)"
+  },
+  {
+   "check": "cleaned tables written",
+   "status": "pass",
+   "detail": "1 cleaned file(s)"
+  },
+  {
+   "check": "values traceable to cleaned tables",
+   "status": "pass",
+   "detail": "statistics computed from cleaned rows, not raw"
+  },
+  {
+   "check": "runtime environment recorded",
+   "status": "pass",
+   "detail": "python/numpy/scipy/matplotlib versions"
+  },
+  {
+   "check": "report.md generation",
+   "status": "pass",
+   "detail": "written alongside result.json in the same step"
+  }
+ ],
+ "evidence_map": [
+  {
+   "claim": "case EXAMPLE-NOT-A-TEST-CASE analyzed",
+   "locator": "C:\\Users\\jiefenglu\\OneDrive\\文档\\bohr\\yiuuu的工作空间\\solution\\examples\\example_case_dir\\data.csv"
+  }
+ ],
+ "runtime": {
+  "python": "3.12.14",
+  "numpy": "2.5.3",
+  "pandas": null,
+  "scipy": null,
+  "matplotlib": "3.11.2",
+  "script_version": "1.0.0",
+  "seed": null
+ },
+ "analysis_result": {
+  "summary": "Compared 2 numeric variables across groups of group; p-values not computed (requires scipy). Largest effects: value_a (None, p=None), value_b (None, p=None).",
+  "key_findings": [
+   {
+    "finding": "value_a differs by group (None, p=None)",
+    "kind": "group_difference",
+    "value": {
+     "variable": "value_a",
+     "test": null,
+     "p": null,
+     "effect_size": null
+    }
+   },
+   {
+    "finding": "value_b differs by group (None, p=None)",
+    "kind": "group_difference",
+    "value": {
+     "variable": "value_b",
+     "test": null,
+     "p": null,
+     "effect_size": null
+    }
+   }
+  ],
+  "descriptive": {
+   "value_a": {
+    "n": 10,
+    "mean": 2.95,
+    "median": 2.9,
+    "std": 1.63,
+    "sem": 0.5156,
+    "ci95": [
+     1.939,
+     3.961
+    ],
+    "min": 1.2,
+    "max": 4.9,
+    "q1": 1.425,
+    "q3": 4.45,
+    "iqr": 3.025,
+    "skew": null,
+    "kurtosis": null,
+    "normality": {
+     "name": "shapiro_wilk_unavailable",
+     "skipped": true,
+     "note": "scipy missing; skew heuristic only",
+     "skew": 0.02388
+    }
+   },
+   "value_b": {
+    "n": 10,
+    "mean": 5.85,
+    "median": 5.8,
+    "std": 2.678,
+    "sem": 0.8467,
+    "ci95": [
+     4.19,
+     7.51
+    ],
+    "min": 3.1,
+    "max": 8.8,
+    "q1": 3.325,
+    "q3": 8.35,
+    "iqr": 5.025,
+    "skew": null,
+    "kurtosis": null,
+    "normality": {
+     "name": "shapiro_wilk_unavailable",
+     "skipped": true,
+     "note": "scipy missing; skew heuristic only",
+     "skew": 0.00883
+    }
+   }
+  },
+  "tests": [
+   {
+    "variable": "value_a",
+    "group_by": "group",
+    "groups": {
+     "A": 5,
+     "B": 5
+    },
+    "group_descriptive": [
+     {
+      "group": "A",
+      "n": 5,
+      "mean": 1.42,
+      "std": 0.1924,
+      "median": 1.4
+     },
+     {
+      "group": "B",
+      "n": 5,
+      "mean": 4.48,
+      "std": 0.3033,
+      "median": 4.5
+     }
+    ],
+    "pairwise": {
+     "n1": 5,
+     "n2": 5,
+     "test": "welch_t_numpy",
+     "statistic": -19.05,
+     "p": null,
+     "note": "scipy missing; p-value not computed"
+    }
+   },
+   {
+    "variable": "value_b",
+    "group_by": "group",
+    "groups": {
+     "A": 5,
+     "B": 5
+    },
+    "group_descriptive": [
+     {
+      "group": "A",
+      "n": 5,
+      "mean": 3.32,
+      "std": 0.1924,
+      "median": 3.3
+     },
+     {
+      "group": "B",
+      "n": 5,
+      "mean": 8.38,
+      "std": 0.3033,
+      "median": 8.4
+     }
+    ],
+    "pairwise": {
+     "n1": 5,
+     "n2": 5,
+     "test": "welch_t_numpy",
+     "statistic": -31.5,
+     "p": null,
+     "note": "scipy missing; p-value not computed"
+    }
+   }
+  ],
+  "regression": null,
+  "correlation_matrix": {
+   "variables": [
+    "value_a",
+    "value_b"
+   ],
+   "matrix": [
+    {
+     "variable": "value_a",
+     "value_a": 1.0,
+     "value_b": 0.9983
+    },
+    {
+     "variable": "value_b",
+     "value_a": 0.9983,
+     "value_b": 1.0
+    }
+   ]
+  },
+  "pca": null,
+  "figures": [
+   {
+    "id": "fig_correlation",
+    "file": "fig_correlation.pdf",
+    "chart_type": "correlation_heatmap",
+    "variables": [
+     "value_a",
+     "value_b"
+    ],
+    "n": 10
+   },
+   {
+    "id": "fig_box_value_a",
+    "file": "fig_box_value_a.pdf",
+    "chart_type": "boxplot",
+    "variable": "value_a",
+    "group_by": "group",
+    "groups": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "fig_box_value_b",
+    "file": "fig_box_value_b.pdf",
+    "chart_type": "boxplot",
+    "variable": "value_b",
+    "group_by": "group",
+    "groups": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "fig_hist_value_a",
+    "file": "fig_hist_value_a.pdf",
+    "chart_type": "histogram",
+    "variable": "value_a",
+    "n": 10
+   },
+   {
+    "id": "fig_hist_value_b",
+    "file": "fig_hist_value_b.pdf",
+    "chart_type": "histogram",
+    "variable": "value_b",
+    "n": 10
+   }
+  ]
+ },
+ "results": {
+  "summary": "Compared 2 numeric variables across groups of group; p-values not computed (requires scipy). Largest effects: value_a (None, p=None), value_b (None, p=None).",
+  "key_findings": [
+   {
+    "finding": "value_a differs by group (None, p=None)",
+    "kind": "group_difference",
+    "value": {
+     "variable": "value_a",
+     "test": null,
+     "p": null,
+     "effect_size": null
+    }
+   },
+   {
+    "finding": "value_b differs by group (None, p=None)",
+    "kind": "group_difference",
+    "value": {
+     "variable": "value_b",
+     "test": null,
+     "p": null,
+     "effect_size": null
+    }
+   }
+  ],
+  "descriptive": {
+   "value_a": {
+    "n": 10,
+    "mean": 2.95,
+    "median": 2.9,
+    "std": 1.63,
+    "sem": 0.5156,
+    "ci95": [
+     1.939,
+     3.961
+    ],
+    "min": 1.2,
+    "max": 4.9,
+    "q1": 1.425,
+    "q3": 4.45,
+    "iqr": 3.025,
+    "skew": null,
+    "kurtosis": null,
+    "normality": {
+     "name": "shapiro_wilk_unavailable",
+     "skipped": true,
+     "note": "scipy missing; skew heuristic only",
+     "skew": 0.02388
+    }
+   },
+   "value_b": {
+    "n": 10,
+    "mean": 5.85,
+    "median": 5.8,
+    "std": 2.678,
+    "sem": 0.8467,
+    "ci95": [
+     4.19,
+     7.51
+    ],
+    "min": 3.1,
+    "max": 8.8,
+    "q1": 3.325,
+    "q3": 8.35,
+    "iqr": 5.025,
+    "skew": null,
+    "kurtosis": null,
+    "normality": {
+     "name": "shapiro_wilk_unavailable",
+     "skipped": true,
+     "note": "scipy missing; skew heuristic only",
+     "skew": 0.00883
+    }
+   }
+  },
+  "tests": [
+   {
+    "variable": "value_a",
+    "group_by": "group",
+    "groups": {
+     "A": 5,
+     "B": 5
+    },
+    "group_descriptive": [
+     {
+      "group": "A",
+      "n": 5,
+      "mean": 1.42,
+      "std": 0.1924,
+      "median": 1.4
+     },
+     {
+      "group": "B",
+      "n": 5,
+      "mean": 4.48,
+      "std": 0.3033,
+      "median": 4.5
+     }
+    ],
+    "pairwise": {
+     "n1": 5,
+     "n2": 5,
+     "test": "welch_t_numpy",
+     "statistic": -19.05,
+     "p": null,
+     "note": "scipy missing; p-value not computed"
+    }
+   },
+   {
+    "variable": "value_b",
+    "group_by": "group",
+    "groups": {
+     "A": 5,
+     "B": 5
+    },
+    "group_descriptive": [
+     {
+      "group": "A",
+      "n": 5,
+      "mean": 3.32,
+      "std": 0.1924,
+      "median": 3.3
+     },
+     {
+      "group": "B",
+      "n": 5,
+      "mean": 8.38,
+      "std": 0.3033,
+      "median": 8.4
+     }
+    ],
+    "pairwise": {
+     "n1": 5,
+     "n2": 5,
+     "test": "welch_t_numpy",
+     "statistic": -31.5,
+     "p": null,
+     "note": "scipy missing; p-value not computed"
+    }
+   }
+  ],
+  "regression": null,
+  "correlation_matrix": {
+   "variables": [
+    "value_a",
+    "value_b"
+   ],
+   "matrix": [
+    {
+     "variable": "value_a",
+     "value_a": 1.0,
+     "value_b": 0.9983
+    },
+    {
+     "variable": "value_b",
+     "value_a": 0.9983,
+     "value_b": 1.0
+    }
+   ]
+  },
+  "pca": null,
+  "figures": [
+   {
+    "id": "fig_correlation",
+    "file": "fig_correlation.pdf",
+    "chart_type": "correlation_heatmap",
+    "variables": [
+     "value_a",
+     "value_b"
+    ],
+    "n": 10
+   },
+   {
+    "id": "fig_box_value_a",
+    "file": "fig_box_value_a.pdf",
+    "chart_type": "boxplot",
+    "variable": "value_a",
+    "group_by": "group",
+    "groups": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "fig_box_value_b",
+    "file": "fig_box_value_b.pdf",
+    "chart_type": "boxplot",
+    "variable": "value_b",
+    "group_by": "group",
+    "groups": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "fig_hist_value_a",
+    "file": "fig_hist_value_a.pdf",
+    "chart_type": "histogram",
+    "variable": "value_a",
+    "n": 10
+   },
+   {
+    "id": "fig_hist_value_b",
+    "file": "fig_hist_value_b.pdf",
+    "chart_type": "histogram",
+    "variable": "value_b",
+    "n": 10
+   }
+  ]
+ }
+}
