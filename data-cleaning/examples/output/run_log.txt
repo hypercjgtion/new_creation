@@ -1,0 +1,11 @@
+run_id=2026-12-24T10:06:12Z
+input=bohrium\submission\examples\input\data.csv
+python=3.12.14
+numpy=2.5.3
+matplotlib=3.11.2
+[meta] encoding=utf-8-sig
+[meta] delimiter=,
+[meta] encoding_warning=None
+[meta] n_rows=8
+[meta] n_cols=7
+

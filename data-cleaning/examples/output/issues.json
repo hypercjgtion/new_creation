@@ -1,0 +1,78 @@
+[
+  {
+    "record": 4,
+    "field": "note",
+    "type": "missing",
+    "raw": "",
+    "action": "flag_no_impute"
+  },
+  {
+    "record": 5,
+    "field": "concentration",
+    "type": "missing",
+    "raw": "-999",
+    "action": "flag_no_impute"
+  },
+  {
+    "record": 5,
+    "field": "detection_rate",
+    "type": "not_detected",
+    "raw": "ND",
+    "action": "flag_keep"
+  },
+  {
+    "record": 5,
+    "field": "note",
+    "type": "missing",
+    "raw": "",
+    "action": "flag_no_impute"
+  },
+  {
+    "record": 6,
+    "field": "note",
+    "type": "missing",
+    "raw": "",
+    "action": "flag_no_impute"
+  },
+  {
+    "record": 7,
+    "field": "concentration",
+    "type": "below_lod",
+    "value": [
+      "<",
+      0.0005
+    ],
+    "action": "flag_keep_as_lod"
+  },
+  {
+    "record": 8,
+    "field": "concentration",
+    "type": "out_of_range",
+    "value": 150.0,
+    "rule": "[0, 100]",
+    "action": "flag_keep_justify"
+  },
+  {
+    "record": 8,
+    "field": "detection_rate",
+    "type": "out_of_range",
+    "value": 120.0,
+    "rule": "[0, 100]",
+    "action": "flag_keep_justify"
+  },
+  {
+    "record": 8,
+    "field": "n",
+    "type": "out_of_range",
+    "value": 0,
+    "rule": "[1, 1000]",
+    "action": "flag_keep_justify"
+  },
+  {
+    "record": 9,
+    "field": "n",
+    "type": "missing",
+    "raw": "",
+    "action": "flag_no_impute"
+  }
+]

@@ -1,0 +1,72 @@
+{
+  "sample_id": {
+    "inferred_type": "string",
+    "declared": "样品唯一标识；主键组成之一",
+    "unit": null,
+    "range": [
+      null,
+      null
+    ],
+    "role": "key"
+  },
+  "group": {
+    "inferred_type": "string",
+    "declared": "实验分组标签",
+    "unit": null,
+    "range": [
+      null,
+      null
+    ],
+    "role": "feature"
+  },
+  "analyte": {
+    "inferred_type": "string",
+    "declared": "检测指标名称；主键组成之一",
+    "unit": null,
+    "range": [
+      null,
+      null
+    ],
+    "role": "key"
+  },
+  "concentration": {
+    "inferred_type": "float",
+    "declared": "分析物浓度；由 ng/mL 换算为 mg/L（×0.001，保留4位有效数字）",
+    "unit": "mg/L",
+    "range": [
+      0,
+      100
+    ],
+    "role": "target"
+  },
+  "detection_rate": {
+    "inferred_type": "percent",
+    "declared": "检出率，单位 %，合法范围 0–100",
+    "unit": null,
+    "range": [
+      0,
+      100
+    ],
+    "role": "target"
+  },
+  "n": {
+    "inferred_type": "integer",
+    "declared": "样本量，正整数",
+    "unit": null,
+    "range": [
+      1,
+      1000
+    ],
+    "role": "target"
+  },
+  "note": {
+    "inferred_type": "string",
+    "declared": "自由文本备注",
+    "unit": null,
+    "range": [
+      null,
+      null
+    ],
+    "role": "feature"
+  }
+}

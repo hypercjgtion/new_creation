@@ -1,0 +1,134 @@
+{
+  "config": {
+    "_comment": "科研数据清洗规则配置（数据字典 + 单位/QC 规则 + 主键）。本文件既是 schema 示例，也是可复用的模板。所有主观处置都落在显式规则里，脚本只执行不猜测。",
+    "case_id": "example_case_001",
+    "primary_key": [
+      "sample_id",
+      "analyte"
+    ],
+    "output_columns": [
+      "sample_id",
+      "group",
+      "analyte",
+      "concentration",
+      "detection_rate",
+      "n",
+      "note"
+    ],
+    "dictionary": {
+      "sample_id": {
+        "aliases": [
+          "样品编号",
+          "sample",
+          "ID",
+          "样品ID"
+        ],
+        "type": "string",
+        "description": "样品唯一标识；主键组成之一",
+        "on_missing": "flag_no_impute"
+      },
+      "group": {
+        "aliases": [
+          "组别",
+          "分组",
+          "group"
+        ],
+        "type": "string",
+        "description": "实验分组标签"
+      },
+      "analyte": {
+        "aliases": [
+          "指标",
+          "analyte",
+          "分析物",
+          "待测物"
+        ],
+        "type": "string",
+        "description": "检测指标名称；主键组成之一",
+        "on_missing": "flag_no_impute"
+      },
+      "concentration": {
+        "aliases": [
+          "浓度",
+          "conc",
+          "浓度(ng/mL)",
+          "concentration"
+        ],
+        "type": "float",
+        "output_name": "concentration_mg/L",
+        "source_unit": "ng/mL",
+        "target_unit": "mg/L",
+        "conversion_factor": 0.001,
+        "precision": 4,
+        "range_min": 0,
+        "range_max": 100,
+        "missing_sentinels": [
+          "-999",
+          "-9999",
+          ""
+        ],
+        "nd_markers": [
+          "ND",
+          "n.d.",
+          "未检出"
+        ],
+        "on_missing": "flag_no_impute",
+        "on_nd": "flag_keep_as_nd",
+        "on_lod": "flag_keep_as_lod",
+        "on_range_violation": "flag_keep_justify",
+        "description": "分析物浓度；由 ng/mL 换算为 mg/L（×0.001，保留4位有效数字）"
+      },
+      "detection_rate": {
+        "aliases": [
+          "检出率",
+          "det_rate",
+          "检出率(%)"
+        ],
+        "type": "percent",
+        "output_name": "detection_rate_%",
+        "range_min": 0,
+        "range_max": 100,
+        "on_range_violation": "flag_keep_justify",
+        "description": "检出率，单位 %，合法范围 0–100"
+      },
+      "n": {
+        "aliases": [
+          "样本量",
+          "n",
+          "N",
+          "例数"
+        ],
+        "type": "integer",
+        "range_min": 1,
+        "range_max": 1000,
+        "on_range_violation": "flag_keep_justify",
+        "description": "样本量，正整数"
+      },
+      "note": {
+        "aliases": [
+          "备注",
+          "note"
+        ],
+        "type": "string",
+        "description": "自由文本备注"
+      }
+    }
+  },
+  "resolved_columns": {
+    "样品编号": "sample_id",
+    "组别": "group",
+    "指标": "analyte",
+    "浓度(ng/mL)": "concentration",
+    "检出率(%)": "detection_rate",
+    "n": "n",
+    "备注": "note"
+  },
+  "meta": {
+    "encoding": "utf-8-sig",
+    "delimiter": ",",
+    "encoding_warning": null,
+    "n_rows": 8,
+    "n_cols": 7
+  },
+  "run_id": "2026-12-24T10:06:12Z"
+}

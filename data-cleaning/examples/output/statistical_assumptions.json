@@ -1,0 +1,14 @@
+{
+  "no_imputation": true,
+  "no_population_inference": true,
+  "group_field": "group",
+  "group_sizes": {
+    "对照组": 3,
+    "处理组": 3
+  },
+  "records_after_cleaning": 6,
+  "duplicate_groups_merged": 2,
+  "out_of_range_flags": 3,
+  "missing_preserved": 5,
+  "note": "缺失/未检出/低于检出限 均保留未填补；分组样本量与剔除行已记录，下游统计的分母、自由度与缺失处理可复核。未推断任何总体统计量。"
+}

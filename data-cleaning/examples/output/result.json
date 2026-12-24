@@ -1,0 +1,350 @@
+{
+  "case_id": "example_case_001",
+  "status": "success",
+  "cleaned_table": "cleaned_table.csv",
+  "original_snapshot": "original_snapshot.csv",
+  "quality_report": "quality_report.md",
+  "change_log": "change_log.jsonl",
+  "issues": "issues.json",
+  "rules_applied": "rules_applied.json",
+  "field_dictionary": {
+    "sample_id": {
+      "inferred_type": "string",
+      "declared": "样品唯一标识；主键组成之一",
+      "unit": null,
+      "range": [
+        null,
+        null
+      ],
+      "role": "key"
+    },
+    "group": {
+      "inferred_type": "string",
+      "declared": "实验分组标签",
+      "unit": null,
+      "range": [
+        null,
+        null
+      ],
+      "role": "feature"
+    },
+    "analyte": {
+      "inferred_type": "string",
+      "declared": "检测指标名称；主键组成之一",
+      "unit": null,
+      "range": [
+        null,
+        null
+      ],
+      "role": "key"
+    },
+    "concentration": {
+      "inferred_type": "float",
+      "declared": "分析物浓度；由 ng/mL 换算为 mg/L（×0.001，保留4位有效数字）",
+      "unit": "mg/L",
+      "range": [
+        0,
+        100
+      ],
+      "role": "target"
+    },
+    "detection_rate": {
+      "inferred_type": "percent",
+      "declared": "检出率，单位 %，合法范围 0–100",
+      "unit": null,
+      "range": [
+        0,
+        100
+      ],
+      "role": "target"
+    },
+    "n": {
+      "inferred_type": "integer",
+      "declared": "样本量，正整数",
+      "unit": null,
+      "range": [
+        1,
+        1000
+      ],
+      "role": "target"
+    },
+    "note": {
+      "inferred_type": "string",
+      "declared": "自由文本备注",
+      "unit": null,
+      "range": [
+        null,
+        null
+      ],
+      "role": "feature"
+    }
+  },
+  "statistical_assumptions": {
+    "no_imputation": true,
+    "no_population_inference": true,
+    "group_field": "group",
+    "group_sizes": {
+      "对照组": 3,
+      "处理组": 3
+    },
+    "records_after_cleaning": 6,
+    "duplicate_groups_merged": 2,
+    "out_of_range_flags": 3,
+    "missing_preserved": 5,
+    "note": "缺失/未检出/低于检出限 均保留未填补；分组样本量与剔除行已记录，下游统计的分母、自由度与缺失处理可复核。未推断任何总体统计量。"
+  },
+  "figures": [
+    {
+      "id": "fig_1",
+      "file": "figure_01_boxplot.png",
+      "type": "boxplot",
+      "field": "concentration",
+      "n": 5,
+      "groups": [
+        "对照组",
+        "处理组"
+      ]
+    },
+    {
+      "id": "fig_2",
+      "file": "figure_02_boxplot.png",
+      "type": "boxplot",
+      "field": "detection_rate",
+      "n": 6,
+      "groups": [
+        "对照组",
+        "处理组"
+      ]
+    },
+    {
+      "id": "fig_3",
+      "file": "figure_03_boxplot.png",
+      "type": "boxplot",
+      "field": "n",
+      "n": 5,
+      "groups": [
+        "对照组",
+        "处理组"
+      ]
+    },
+    {
+      "id": "fig_4",
+      "file": "figure_04_bar.png",
+      "type": "bar",
+      "field": "group",
+      "n": 6,
+      "categories": [
+        "对照组",
+        "处理组"
+      ]
+    },
+    {
+      "id": "fig_5",
+      "file": "figure_05_bar.png",
+      "type": "bar",
+      "field": "note",
+      "n": 6,
+      "categories": [
+        "正常",
+        "低于检出限",
+        "异常高值待复核",
+        "加样量偏少"
+      ]
+    }
+  ],
+  "chart_selection": {
+    "concentration": {
+      "type": "boxplot",
+      "rationale": "numeric + categorical group: compare distributions across groups"
+    },
+    "detection_rate": {
+      "type": "boxplot",
+      "rationale": "numeric + categorical group: compare distributions across groups"
+    },
+    "n": {
+      "type": "boxplot",
+      "rationale": "numeric + categorical group: compare distributions across groups"
+    },
+    "group": {
+      "type": "bar",
+      "rationale": "categorical field: show category counts"
+    },
+    "note": {
+      "type": "bar",
+      "rationale": "categorical field: show category counts"
+    }
+  },
+  "summary": {
+    "input_rows": 8,
+    "output_rows": 6,
+    "changes": 9,
+    "missing": 5,
+    "not_detected": 1,
+    "below_lod": 1,
+    "out_of_range": 3
+  },
+  "n_input_rows": 8,
+  "n_output_rows": 6,
+  "n_changes": 9,
+  "n_issues": 10,
+  "warnings": [],
+  "sources": [
+    "bohrium\\submission\\examples\\input\\data.csv"
+  ],
+  "uncertainty": [],
+  "change_records": [
+    {
+      "record": 2,
+      "field": "concentration",
+      "kind": "unit_conversion",
+      "before": {
+        "value": 12.5,
+        "unit": "ng/mL"
+      },
+      "after": {
+        "value": 0.0125,
+        "unit": "mg/L"
+      },
+      "rule": "convert ng/mL->mg/L factor=0.001",
+      "reason": "dictionary unit rule"
+    },
+    {
+      "record": 3,
+      "field": "concentration",
+      "kind": "unit_conversion",
+      "before": {
+        "value": 12.5,
+        "unit": "ng/mL"
+      },
+      "after": {
+        "value": 0.0125,
+        "unit": "mg/L"
+      },
+      "rule": "convert ng/mL->mg/L factor=0.001",
+      "reason": "dictionary unit rule"
+    },
+    {
+      "record": 4,
+      "field": "concentration",
+      "kind": "unit_conversion",
+      "before": {
+        "value": 0.45,
+        "unit": "ng/mL"
+      },
+      "after": {
+        "value": 0.00045,
+        "unit": "mg/L"
+      },
+      "rule": "convert ng/mL->mg/L factor=0.001",
+      "reason": "dictionary unit rule"
+    },
+    {
+      "record": 6,
+      "field": "concentration",
+      "kind": "unit_conversion",
+      "before": {
+        "value": 7.8,
+        "unit": "ng/mL"
+      },
+      "after": {
+        "value": 0.0078,
+        "unit": "mg/L"
+      },
+      "rule": "convert ng/mL->mg/L factor=0.001",
+      "reason": "dictionary unit rule"
+    },
+    {
+      "record": 7,
+      "field": "concentration",
+      "kind": "unit_conversion",
+      "before": {
+        "value": "<0.5",
+        "unit": "ng/mL"
+      },
+      "after": {
+        "value": "<0.0005",
+        "unit": "mg/L"
+      },
+      "rule": "convert ng/mL->mg/L factor=0.001",
+      "reason": "dictionary unit rule"
+    },
+    {
+      "record": 8,
+      "field": "concentration",
+      "kind": "unit_conversion",
+      "before": {
+        "value": 150000.0,
+        "unit": "ng/mL"
+      },
+      "after": {
+        "value": 150.0,
+        "unit": "mg/L"
+      },
+      "rule": "convert ng/mL->mg/L factor=0.001",
+      "reason": "dictionary unit rule"
+    },
+    {
+      "record": 9,
+      "field": "concentration",
+      "kind": "unit_conversion",
+      "before": {
+        "value": 3.21,
+        "unit": "ng/mL"
+      },
+      "after": {
+        "value": 0.00321,
+        "unit": "mg/L"
+      },
+      "rule": "convert ng/mL->mg/L factor=0.001",
+      "reason": "dictionary unit rule"
+    },
+    {
+      "record": 3,
+      "field": "sample_id|analyte",
+      "kind": "duplicate_drop",
+      "before": {
+        "sample_id": "S-001",
+        "group": "对照组",
+        "analyte": "CRP",
+        "concentration": 0.0125,
+        "detection_rate": 95.0,
+        "n": 30,
+        "note": "正常"
+      },
+      "after": null,
+      "rule": "near-duplicate primary key",
+      "reason": "drop duplicate (keep earlier/more complete)"
+    },
+    {
+      "record": 5,
+      "field": "sample_id|analyte",
+      "kind": "duplicate_drop",
+      "before": {
+        "sample_id": "s-003",
+        "group": "处理组",
+        "analyte": "crp ",
+        "concentration": null,
+        "detection_rate": null,
+        "n": 25,
+        "note": null
+      },
+      "after": {
+        "sample_id": "S-003",
+        "group": "处理组",
+        "analyte": "CRP",
+        "concentration": 0.0078,
+        "detection_rate": 92.0,
+        "n": 25,
+        "note": null
+      },
+      "rule": "near-duplicate primary key",
+      "reason": "keep more complete record"
+    }
+  ],
+  "file_sha256": {
+    "cleaned_table.csv": "sha256:27d44226e9060a08577b7ffb77f5092da0625342dcdf6ab688222698224323ea",
+    "original_snapshot.csv": "sha256:6142b45750afb2faed794f0228c91bbe6935c9352306ee80a8b2febbc358ed8d",
+    "quality_report.md": "sha256:577dbb42369d112e104b4f6a9dad314631caf90aeaf0018d30e3014495b590ee"
+  },
+  "run_id": "2026-12-24T10:06:12Z"
+}
